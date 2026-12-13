@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0d1420}#w{width:100vw;height:100vh}canvas{display:block;width:100%;height:100%}</style></head>
+<body><div id="w"><canvas id="c"></canvas></div>
+<script type="module">
+import { Stage } from '/src/three/Stage.js'
+const q = new URLSearchParams(location.search)
+const st = new Stage(document.getElementById('c'), q.get('v') || 'tower', { intro: false, preserve: true, maxDpr: 1, quality: 1 })
+st.stop(); st.io.disconnect()
+const az = q.get('az'); const el = q.get('el'); const r = q.get('r')
+if (az) st.rig.baseAz = st.view.az = +az
+if (el) st.rig.baseEl = st.view.el = +el
+if (r) st.rig.baseRadius = st.view.radius = +r
+st.reduced = true
+for (let i = 0; i < 3; i++) st.renderOnce(2)
+window.__done = true
+</script></body></html>
